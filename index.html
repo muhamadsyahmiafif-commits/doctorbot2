@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DoctorBot - AI-Powered Health Assistant</title>
+    <style>
+        /* Google Fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: #f8fafc;
+            color: #1e293b;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header / Navbar */
+        header {
+            background-color: #ffffff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: 700;
+            color: #0284c7; 
+        }
+
+        .logo span {
+            color: #10b981; 
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 60px 0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #0f172a;
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: #64748b;
+            margin-bottom: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: #0284c7;
+            color: white;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn:hover {
+            background-color: #0369a1;
+            transform: translateY(-2px);
+        }
+
+        .hero-image {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Interactive Mockup Phone */
+        .phone-mockup {
+            width: 310px;
+            height: 580px;
+            background-color: #ffffff;
+            border: 12px solid #0f172a;
+            border-radius: 36px;
+            margin: 0 auto;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            position: relative;
+            overflow-y: auto;
+        }
+
+        /* Hide scrollbar for clean look */
+        .phone-mockup::-webkit-scrollbar {
+            width: 0px;
+        }
+
+        .phone-header {
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        /* Interactive Upload Area */
+        .upload-box {
+            width: 100%;
+            height: 160px;
+            background-color: #f1f5f9;
+            border: 2px dashed #0284c7;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+            color: #64748b;
+            font-size: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .upload-box:hover {
+            background-color: #e0f2fe;
+        }
+
+        .upload-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        #file-input {
+            display: none;
+        }
+
+        /* Loading Animation */
+        .loading-pulse {
+            display: none;
+            font-size: 13px;
+            color: #0284c7;
+            font-weight: 600;
+            margin: 10px 0;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.4; }
+            50% { opacity: 1; }
+            100% { opacity: 0.4; }
+        }
+
+        /* Dynamic Result Section */
+        .result-section {
+            display: none;
+            text-align: left;
+            background-color: #f8fafc;
+            border-radius: 8px;
+            padding: 12px;
+            margin-top: 10px;
+            border-left: 4px solid #10b981;
+            font-size: 12px;
+        }
+
+        .result-title {
+            font-weight: 700;
+            color: #0f172a;
+            font-size: 14px;
+            margin-bottom: 6px;
+        }
+
+        .badge-treatment {
+            display: inline-block;
+            background-color: #d1fae5;
+            color: #065f46;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        /* Info Card Section */
+        .features {
+            background-color: #ffffff;
+            padding: 60px 0;
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background-color: #f8fafc;
+            padding: 25px;
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+            color: #0284c7;
+        }
+
+        .disclaimer {
+            padding: 20px;
+            background-color: #fef2f2;
+            border-left: 5px solid #ef4444;
+            margin: 40px 0;
+            border-radius: 0 8px 8px 0;
+            text-align: left;
+        }
+
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 25px 0;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <div class="logo">Doctor<span>Bot</span></div>
+                <span style="font-size: 12px; background-color: #e0f2fe; color: #0369a1; padding: 5px 12px; border-radius: 15px; font-weight: 600;">Competition Prototype</span>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / Interactive Section -->
+    <section class="hero container">
+        <div class="hero-text">
+            <h1>Try Our Live DoctorBot AI Simulation</h1>
+            <p>We have integrated a live mock-up simulation for the judges. Upload or snap any picture of a skin rash/symptom on the right to see how our Computer Vision AI processes diagnosis, treatment, and location routing in real-time.</p>
+            <a href="#features" class="btn">View Project Documentation</a>
+        </div>
+        
+        <div class="hero-image">
+            <!-- INTERACTIVE PHONE MOCKUP -->
+            <div class="phone-mockup">
+                <div class="phone-header">
+                    <strong style="color: #0284c7; font-size: 18px;">DoctorBot</strong>
+                    <p style="font-size: 11px; color: #64748b;">AI Diagnostic Hub</p>
+                </div>
+
+                <!-- Clickable Box -->
+                <div class="upload-box" onclick="triggerUpload()">
+                    <div id="upload-placeholder" style="padding: 10px;">
+                        <span style="font-size: 24px;">📷</span><br>
+                        <strong>Click to Snap / Upload Photo</strong><br>
+                        <span style="font-size: 11px; color: #94a3b8;">(Simulate skin symptom scan)</span>
+                    </div>
+                    <img id="image-preview" style="display: none;" src="" alt="Symptom Preview">
+                </div>
+                <input type="file" id="file-input" accept="image/*" onchange="processImage(event)">
+
+                <!-- Loading State -->
+                <div class="loading-pulse" id="loading-text">
+                    🤖 AI is analyzing image textures...
+                </div>
+
+                <!-- Dynamic Output Results -->
+                <div class="result-section" id="ai-result">
+                    <div class="result-title" id="disease-name">Eczema Detected (88% Match)</div>
+                    <div class="badge-treatment" id="triage-status">Condition: Mild</div>
+                    
+                    <p style="margin-bottom: 8px;"><strong>💡 How to Treat (Treatment):</strong><br>
+                    <span id="treatment-text">Apply over-the-counter hydrocortisone cream. Keep the skin moisturized and avoid harsh chemical soaps.</span></p>
+                    
+                    <p><strong>📍 Nearest Medical Center (Location):</strong><br>
+                    <span id="location-text">Klinik Kesihatan Siliau (1.2 km away) - Open until 5:00 PM.</span></p>
+                </div>
+                
+                
+<hr style="margin:15px 0;">
+<div id="chat-box" style="height:180px;overflow-y:auto;background:#f8fafc;border:1px solid #cbd5e1;border-radius:10px;padding:10px;font-size:12px;">
+<div style="margin-bottom:10px;">
+<b style="color:#0284c7;">DoctorBot:</b>
+Hello! Describe your symptoms and I'll try to help.
+</div>
+</div>
+
+<div style="display:flex;gap:5px;margin-top:10px;">
+<input id="chat-input" type="text" placeholder="Type symptoms..." style="flex:1;padding:8px;border:1px solid #cbd5e1;border-radius:8px;" onkeypress="if(event.key==='Enter') sendMessage()">
+<button onclick="sendMessage()" style="background:#0284c7;color:white;border:none;padding:8px 12px;border-radius:8px;cursor:pointer;">Send</button>
+</div>
+
+
+                <button class="btn" id="reset-btn" onclick="resetSim()" style="display:none; padding: 6px; font-size: 11px; margin-top: 10px; background-color: #64748b;">Scan Another Image</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Info Section -->
+    <section class="features" id="features">
+        <div class="container">
+            <h2>The Core Pillars of DoctorBot</h2>
+            <div class="grid">
+                <div class="card">
+                    <h3>Vision Analysis</h3>
+                    <p>Uses deep learning to detect dermal abnormalities from immediate camera input.</p>
+                </div>
+                <div class="card">
+                    <h3>Instant Care Steps</h3>
+                    <p>Provides validated initial home-remedy steps to prevent symptoms from worsening.</p>
+                </div>
+                <div class="card">
+                    <h3>GPS Clinic Locator</h3>
+                    <p>Routes users seamlessly to the nearest active healthcare facilities using telemetry data.</p>
+                </div>
+            </div>
+
+            <div class="disclaimer">
+                <h4>Medical Disclaimer</h4>
+                <p>DoctorBot is an AI screening simulation tool designed for the Innovation Competition. It is intended for preliminary support and educational purposes, and does not replace official clinical diagnoses.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 DoctorBot Innovation Project. Designed for Excellence.</p>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE JAVASCRIPT LOGIC -->
+    <script>
+        function triggerUpload() {
+            document.getElementById('file-input').click();
+        }
+
+        function processImage(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            // 1. Show Image Preview inside the Phone Screen
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                document.getElementById('upload-placeholder').style.display = 'none';
+                const imgPreview = document.getElementById('image-preview');
+                imgPreview.src = e.target.result;
+                imgPreview.style.display = 'block';
+                
+                // 2. Trigger Fake AI Processing
+                startAILoading();
+            }
+            reader.readAsDataURL(file);
+        }
+
+        function startAILoading() {
+            document.getElementById('ai-result').style.display = 'none';
+            document.getElementById('loading-text').style.display = 'block';
+
+            // Wait 2.5 seconds to simulate high-tech AI analysis
+            setTimeout(() => {
+                document.getElementById('loading-text').style.display = 'none';
+                
+                // Populate dynamic dummy data for the competition
+                document.getElementById('disease-name').innerText = "Contact Dermatitis / Skin Rash (91% Certainty)";
+                document.getElementById('triage-status').innerText = "Condition: Moderate (Non-Urgent)";
+                document.getElementById('triage-status').style.backgroundColor = "#fef3c7"; // Yellow Amber Badge
+                document.getElementById('triage-status').style.color = "#92400e";
+                
+                document.getElementById('treatment-text').innerText = "Wash the area with cool water immediately. Apply calamine lotion to soothe itching. Do not scratch.";
+                document.getElementById('location-text').innerText = "Klinik Kesihatan Siliau or nearby Farmasi (Within 2km). If swelling spreads, proceed to Hospital Port Dickson.";
+                
+                // Reveal Results
+                document.getElementById('ai-result').style.display = 'block';
+                document.getElementById('reset-btn').style.display = 'block';
+            }, 2500);
+        }
+
+        
+
+
+function doctorBotAI(message){
+
+    const msg = message.toLowerCase();
+
+    if(msg.includes("fever") && msg.includes("cough")){
+        return `Possible Conditions:
+• Common Cold
+• Influenza (Flu)
+• COVID-19
+
+Instant Care Steps:
+• Rest
+• Drink plenty of fluids
+• Monitor temperature
+
+This is educational information only and not a diagnosis.`;
+    }
+
+    if(msg.includes("headache") && msg.includes("nausea")){
+        return `Possible Conditions:
+• Migraine
+• Viral illness
+• Dehydration
+
+Instant Care Steps:
+• Rest in a quiet area
+• Stay hydrated
+• Monitor symptoms
+
+This is educational information only and not a diagnosis.`;
+    }
+
+    if(msg.includes("rash")){
+        return `Possible Conditions:
+• Allergic reaction
+• Contact dermatitis
+• Skin irritation
+
+Instant Care Steps:
+• Avoid scratching
+• Keep the area clean
+• Avoid possible irritants
+
+Seek medical attention if symptoms worsen.`;
+    }
+
+    return `Please tell me:
+• Your symptoms
+• How long you have had them
+• Your age group
+
+DoctorBot will provide general medical information and self-care guidance.`;
+}
+
+function sendMessage() {
+    const input = document.getElementById("chat-input");
+    const chatBox = document.getElementById("chat-box");
+
+    const message = input.value.trim();
+    if(message === "") return;
+
+    chatBox.innerHTML += `<div style="margin-bottom:10px;text-align:right;"><b>You:</b> ${message}</div>`;
+
+    const reply = doctorBotAI(message);
+
+    chatBox.innerHTML += `<div style="margin-bottom:10px;"><b style="color:#0284c7;">DoctorBot:</b><br>${reply.replace(/\n/g,"<br>")}</div>`;
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+    input.value = "";
+}
+
+
+        function resetSim() {
+            document.getElementById('file-input').value = "";
+            document.getElementById('image-preview').style.display = 'none';
+            document.getElementById('upload-placeholder').style.display = 'block';
+            document.getElementById('ai-result').style.display = 'none';
+            document.getElementById('reset-btn').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
